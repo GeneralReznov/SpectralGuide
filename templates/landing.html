@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Spectral Guide - Navigate the Unknown</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts for futuristic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom Landing CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gothic.css') }}">
+    
+    <style>
+        /* Cyberpunk Landing Page Styles */
+        .landing-page {
+            background: #000000;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, #000000 0%, #0a0a0a 25%, #1a0a1a 50%, #0a0a0a 75%, #000000 100%);
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Particle Effects */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ff006e;
+            border-radius: 50%;
+            animation: float 8s infinite linear;
+        }
+        
+        .particle:nth-child(2n) { background: #00f5ff; animation-duration: 12s; }
+        .particle:nth-child(3n) { background: #8338ec; animation-duration: 6s; }
+        .particle:nth-child(5n) { background: #ffffff; animation-duration: 10s; }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0px) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px) scale(1); opacity: 0; }
+        }
+        
+        /* Neon Grid Lines */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 110, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.1) 1px, transparent 1px);
+            background-size: 100px 100px;
+            animation: gridPulse 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* Main Content */
+        .landing-content {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px #ff006e,
+                0 0 20px #ff006e,
+                0 0 30px #ff006e,
+                0 0 40px #ff006e;
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            from { 
+                text-shadow: 
+                    0 0 10px #ff006e,
+                    0 0 20px #ff006e,
+                    0 0 30px #ff006e; 
+            }
+            to { 
+                text-shadow: 
+                    0 0 20px #ff006e,
+                    0 0 30px #ff006e,
+                    0 0 40px #ff006e,
+                    0 0 50px #ff006e; 
+            }
+        }
+        
+        .hero-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #00f5ff;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 10px #00f5ff;
+            animation: subtitleFlicker 4s ease-in-out infinite;
+        }
+        
+        @keyframes subtitleFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Spectral Figure */
+        .spectral-figure {
+            width: 200px;
+            height: 200px;
+            margin: 2rem auto;
+            position: relative;
+            animation: spectralFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes spectralFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(2deg); }
+            50% { transform: translateY(5px) rotate(-1deg); }
+            75% { transform: translateY(-5px) rotate(1deg); }
+        }
+        
+        .spectral-icon {
+            font-size: 8rem;
+            color: #8338ec;
+            text-shadow: 
+                0 0 20px #8338ec,
+                0 0 40px #8338ec,
+                0 0 60px #8338ec;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* About Section */
+        .about-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 110, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            max-width: 800px;
+            box-shadow: 
+                0 8px 32px rgba(255, 0, 110, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .about-text {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #ffffff;
+            margin-bottom: 2rem;
+        }
+        
+        /* Feature Cards */
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .cyber-feature-card {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(0, 245, 255, 0.1));
+            border: 1px solid rgba(131, 56, 236, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+        
+        .cyber-feature-card:nth-child(2) { animation-delay: 0.5s; }
+        .cyber-feature-card:nth-child(3) { animation-delay: 1s; }
+        .cyber-feature-card:nth-child(4) { animation-delay: 1.5s; }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .cyber-feature-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 10px 30px rgba(255, 0, 110, 0.3),
+                0 0 50px rgba(0, 245, 255, 0.2);
+        }
+        
+        .cyber-feature-card i {
+            font-size: 2.5rem;
+            color: #00f5ff;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px #00f5ff;
+        }
+        
+        .cyber-feature-card h4 {
+            font-family: 'Rajdhani', sans-serif;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cyber-feature-card p {
+            font-family: 'Exo 2', sans-serif;
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+        
+        /* Portal Entry Button */
+        .portal-btn {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #00f5ff);
+            background-size: 300% 300%;
+            border: 2px solid #ffffff;
+            border-radius: 50px;
+            color: #000000;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 110, 0.5),
+                inset 0 0 30px rgba(255, 255, 255, 0.2);
+            animation: portalPulse 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes portalPulse {
+            0%, 100% { 
+                background-position: 0% 50%;
+                box-shadow: 
+                    0 0 30px rgba(255, 0, 110, 0.5),
+                    inset 0 0 30px rgba(255, 255, 255, 0.2);
+            }
+            50% { 
+                background-position: 100% 50%;
+                box-shadow: 
+                    0 0 50px rgba(255, 0, 110, 0.8),
+                    inset 0 0 50px rgba(255, 255, 255, 0.4);
+            }
+        }
+        
+        .portal-btn:hover {
+            transform: scale(1.1);
+            color: #ffffff;
+            text-shadow: 0 0 20px #ffffff;
+        }
+        
+        /* Footer */
+        .cyber-footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Exo 2', sans-serif;
+            color: #666666;
+            font-size: 0.9rem;
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            margin: 4rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 0, 110, 0.2);
+        }
+        
+        .timeline-title {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: #ffffff;
+            text-shadow: 0 0 20px #ff006e;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff006e, #8338ec, #00f5ff);
+            transform: translateX(-50%);
+            animation: lineGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes lineGlow {
+            0%, 100% { box-shadow: 0 0 10px #ff006e; }
+            50% { box-shadow: 0 0 20px #00f5ff, 0 0 30px #8338ec; }
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: timelineReveal 0.6s ease-out forwards;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-card {
+            margin-left: 60%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-card {
+            margin-right: 60%;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 15px;
+            height: 15px;
+            background: #ff006e;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px #ff006e;
+            z-index: 2;
+            animation: markerPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes markerPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+        
+        .timeline-card {
+            background: linear-gradient(135deg, rgba(131, 56, 236, 0.1), rgba(255, 0, 110, 0.1));
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .timeline-card h4 {
+            color: #00f5ff;
+            font-family: 'Rajdhani', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-card p {
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes timelineReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Team Section */
+        .team-section {
+            margin: 4rem 0;
+            text-align: center;
+        }
+        
+        .team-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: #ffffff;
+            text-shadow: 0 0 20px #8338ec;
+            margin-bottom: 1rem;
+        }
+        
+        .team-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            color: #00f5ff;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .team-cards {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .team-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(131, 56, 236, 0.4);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 280px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #8338ec;
+        }
+        
+        .team-card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(131, 56, 236, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        .team-card:hover .team-card-glow {
+            opacity: 1;
+            animation: glowSweep 1s ease-in-out;
+        }
+        
+        @keyframes glowSweep {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .team-avatar {
+            font-size: 3rem;
+            color: #8338ec;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px #8338ec;
+        }
+        
+        .team-card h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-role {
+            color: #00f5ff;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .team-bio {
+            color: #cccccc;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .spectral-icon { font-size: 5rem; }
+            .portal-btn { font-size: 1.2rem; padding: 1rem 2rem; }
+            .feature-cards { grid-template-columns: repeat(2, 1fr); }
+            .timeline-item:nth-child(even) .timeline-card { margin-left: 20%; }
+            .timeline-item:nth-child(odd) .timeline-card { margin-right: 20%; }
+            .team-cards { flex-direction: column; align-items: center; }
+        }
+        
+        @media (max-width: 480px) {
+            .feature-cards { grid-template-columns: 1fr; }
+            .timeline-item:nth-child(even) .timeline-card,
+            .timeline-item:nth-child(odd) .timeline-card { margin: 0; }
+        }
+    </style>
+</head>
+<body class="landing-page">
+    <!-- Animated Background -->
+    <div class="cyber-bg"></div>
+    
+    <!-- Particle Effects -->
+    <div class="particles">
+        <!-- Particles will be generated by JavaScript -->
+    </div>
+    
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="landing-content">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="hero-title">THE SPECTRAL GUIDE</h1>
+            <p class="hero-subtitle">Navigate the Unknown. Unleash the Extraordinary.</p>
+            
+            <!-- Spectral Figure -->
+            <div class="spectral-figure">
+                <i class="fas fa-skull spectral-icon"></i>
+            </div>
+        </div>
+        
+        <!-- About Section -->
+        <div class="about-section">
+            <p class="about-text">
+                The Spectral Guide is an intelligent digital assistant designed to help users explore, understand, and solve complex challenges through intuitive AI interaction. Leveraging state-of-the-art algorithms with an immersive spectral interface, it guides users through decisions with clarity, creativity, and a touch of the supernatural.
+            </p>
+            
+            <!-- Feature Cards -->
+            <div class="feature-cards">
+                <div class="cyber-feature-card">
+                    <i class="fas fa-brain"></i>
+                    <h4>Contextual Insights</h4>
+                    <p>Deep understanding of your needs and intelligent responses</p>
+                </div>
+                <div class="cyber-feature-card">
+                    <i class="fas fa-compass"></i>
+                    <h4>Intuitive Navigation</h4>
+                    <p>Seamless guidance through complex decisions and tasks</p>
+                </div>
+                <div class="cyber-feature-card">
+                    <i class="fas fa-magic"></i>
+                    <h4>Smart Recommendations</h4>
+                    <p>Personalized suggestions powered by advanced AI</p>
+                </div>
+                <div class="cyber-feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure Processing</h4>
+                    <p>Advanced encryption and privacy protection for your data</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Timeline Section -->
+        <div class="timeline-section">
+            <h2 class="timeline-title">Journey Through Spectral Realms</h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <h4>Initial Contact</h4>
+                        <p>Your first interaction with the spectral realm begins</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <h4>Consciousness Mapping</h4>
+                        <p>AI analyzes your behavioral patterns and emotional state</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <h4>Spectral Guidance</h4>
+                        <p>Personalized insights and recommendations emerge</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="600">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <h4>Ethereal Mastery</h4>
+                        <p>Continuous learning and adaptation to your unique essence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2 class="team-title">Meet the Ghost Writers</h2>
+            <p class="team-subtitle">Team: Outlier Coders</p>
+            
+            <div class="team-cards">
+                <div class="team-card" data-aos="fade-right">
+                    <div class="team-card-glow"></div>
+                    <div class="team-avatar">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <h4>Mokshit</h4>
+                    <p class="team-role">Ghost Writer</p>
+                    <div class="team-bio">Architect of spectral algorithms and ethereal code structures</div>
+                </div>
+                
+                <div class="team-card" data-aos="fade-left" data-aos-delay="200">
+                    <div class="team-card-glow"></div>
+                    <div class="team-avatar">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <h4>Parth</h4>
+                    <p class="team-role">Ghost Writer</p>
+                    <div class="team-bio">Master of mystical user experiences and spectral interfaces</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portal Entry Button -->
+        <a href="{{ url_for('chat_interface') }}" class="portal-btn" id="portalBtn">
+            Enter the Guide
+        </a>
+    </div>
+    
+    <!-- Footer -->
+    <div class="cyber-footer">
+        <p>Powered by Advanced AI Technology</p>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Generate floating particles
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random starting position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Scroll reveal animation for timeline items
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 200);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe timeline items
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+            
+            // Observe team cards
+            document.querySelectorAll('.team-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+        
+        // Portal entrance animation
+        function initPortalAnimation() {
+            const portalBtn = document.getElementById('portalBtn');
+            
+            portalBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Create portal effect
+                document.body.style.overflow = 'hidden';
+                
+                // Create portal overlay
+                const portalOverlay = document.createElement('div');
+                portalOverlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: radial-gradient(circle, transparent 0%, #000000 70%);
+                    z-index: 9999;
+                    animation: portalExpand 2s ease-out forwards;
+                `;
+                
+                // Add portal animation styles
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes portalExpand {
+                        0% { 
+                            background: radial-gradient(circle at center, rgba(255, 0, 110, 0.8) 0%, rgba(131, 56, 236, 0.6) 30%, transparent 60%);
+                            transform: scale(0);
+                        }
+                        50% {
+                            background: radial-gradient(circle at center, rgba(255, 0, 110, 0.9) 0%, rgba(131, 56, 236, 0.8) 40%, rgba(0, 245, 255, 0.4) 70%, transparent 100%);
+                            transform: scale(1);
+                        }
+                        100% { 
+                            background: #000000;
+                            transform: scale(2);
+                        }
+                    }
+                    
+                    @keyframes portalSweep {
+                        0% { width: 0; opacity: 1; }
+                        100% { width: 100%; opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(portalOverlay);
+                
+                // Create energy sweep lines
+                setTimeout(() => {
+                    for (let i = 0; i < 5; i++) {
+                        const sweep = document.createElement('div');
+                        sweep.style.cssText = `
+                            position: fixed;
+                            top: ${20 + i * 15}%;
+                            left: 0;
+                            height: 2px;
+                            background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+                            z-index: 10000;
+                            animation: portalSweep 1s ease-out ${i * 0.1}s forwards;
+                        `;
+                        document.body.appendChild(sweep);
+                    }
+                }, 500);
+                
+                // Navigate after animation
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 2000);
+            });
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initPortalAnimation();
+            initScrollAnimations();
+        });
+        
+        // Add subtle mouse movement parallax
+        document.addEventListener('mousemove', function(e) {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            document.querySelector('.spectral-figure').style.transform = 
+                `translate(${moveX}px, ${moveY}px) translateY(0px)`;
+        });
+    </script>
+</body>
+</html>

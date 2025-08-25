@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Predictions - The Spectral Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/gothic.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/cyberpunk-variants.css') }}" rel="stylesheet">
+</head>
+<body class="gothic-bg productivity-theme">
+    <nav class="navbar navbar-expand-lg cyberpunk-nav">
+        <div class="container">
+            <a class="navbar-brand spectral-title" href="{{ url_for('index') }}">
+                <i class="fas fa-skull"></i> The Spectral Guide
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link spectral-link" href="{{ url_for('chat_interface') }}">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+                <a class="nav-link spectral-link" href="{{ url_for('wellness_dashboard') }}">
+                    <i class="fas fa-leaf"></i> Wellness
+                </a>
+                <a class="nav-link spectral-link" href="{{ url_for('productivity_dashboard') }}">
+                    <i class="fas fa-cogs"></i> Productivity
+                </a>
+                <a class="nav-link spectral-link active" href="{{ url_for('task_reminder_dashboard') }}">
+                    <i class="fas fa-tasks"></i> Tasks
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="spectral-card">
+                    <div class="card-header spectral-header">
+                        <h2 class="mb-0">
+                            <i class="fas fa-hourglass-half spectral-glow"></i>
+                            Forgotten Task Prophecies
+                        </h2>
+                        <p class="spectral-subtitle">
+                            "The spirits whisper of duties that stir in the shadows of memory..."
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <!-- Task Statistics -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="task-stat high-priority">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <div class="stat-content">
+                                        <div class="stat-number">{{ high_priority_tasks|length }}</div>
+                                        <div class="stat-label">High Priority</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="task-stat medium-priority">
+                                    <i class="fas fa-clock"></i>
+                                    <div class="stat-content">
+                                        <div class="stat-number">{{ medium_priority_tasks|length }}</div>
+                                        <div class="stat-label">Medium Priority</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="task-stat total-predictions">
+                                    <i class="fas fa-eye"></i>
+                                    <div class="stat-content">
+                                        <div class="stat-number">{{ total_predictions }}</div>
+                                        <div class="stat-label">Total Predictions</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- High Priority Tasks -->
+                        {% if high_priority_tasks %}
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h4 class="spectral-text">
+                                    <i class="fas fa-fire"></i> Urgent Spiritual Callings
+                                </h4>
+                                <div class="task-list high-priority-list">
+                                    {% for task in high_priority_tasks %}
+                                    <div class="task-item high-priority-item">
+                                        <div class="task-icon">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </div>
+                                        <div class="task-content">
+                                            <div class="task-text">{{ task.task }}</div>
+                                            <div class="task-timestamp">
+                                                Foreseen: {{ task.timestamp[:16] if task.timestamp != 'unknown' else 'In the mists of time' }}
+                                            </div>
+                                        </div>
+                                        <div class="task-urgency">
+                                            <span class="urgency-badge high">URGENT</span>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Medium Priority Tasks -->
+                        {% if medium_priority_tasks %}
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h4 class="spectral-text">
+                                    <i class="fas fa-moon"></i> Whispered Reminders
+                                </h4>
+                                <div class="task-list medium-priority-list">
+                                    {% for task in medium_priority_tasks %}
+                                    <div class="task-item medium-priority-item">
+                                        <div class="task-icon">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="task-content">
+                                            <div class="task-text">{{ task.task }}</div>
+                                            <div class="task-timestamp">
+                                                Predicted: {{ task.timestamp[:16] if task.timestamp != 'unknown' else 'In ethereal visions' }}
+                                            </div>
+                                        </div>
+                                        <div class="task-urgency">
+                                            <span class="urgency-badge medium">MODERATE</span>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Mystical Task Guidance -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="mystical-guidance">
+                                    <h4 class="spectral-text">
+                                        <i class="fas fa-crystal-ball"></i> Spectral Task Wisdom
+                                    </h4>
+                                    <div class="guidance-content">
+                                        <div class="guidance-item">
+                                            <i class="fas fa-magic"></i>
+                                            <p>"Task predictions emerge from the patterns of your conversation and the rhythms of time."</p>
+                                        </div>
+                                        <div class="guidance-item">
+                                            <i class="fas fa-clock"></i>
+                                            <p>"The spirits sense forgotten obligations when keywords of commitment appear in your speech."</p>
+                                        </div>
+                                        <div class="guidance-item">
+                                            <i class="fas fa-bell"></i>
+                                            <p>"Continue conversing with Skullface to strengthen the prophetic connections to your tasks."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if not high_priority_tasks and not medium_priority_tasks %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-check-circle spectral-glow fa-3x mb-3"></i>
+                            <h4 class="spectral-text">The Ethereal Realm is Clear</h4>
+                            <p class="spectral-subtitle">No forgotten tasks disturb the spiritual plane. Your consciousness flows freely through all obligations.</p>
+                            <p class="spectral-subtitle">Mention deadlines, meetings, or appointments in your conversations for the spirits to track their whispers.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .task-stat {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .task-stat i {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #DEB887;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8B4513;
+        }
+        
+        .high-priority {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+        
+        .medium-priority {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+        
+        .total-predictions {
+            background: rgba(111, 66, 193, 0.1);
+            border: 1px solid rgba(111, 66, 193, 0.3);
+        }
+        
+        .task-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .high-priority-item {
+            background: rgba(220, 53, 69, 0.05);
+            border-left-color: #dc3545;
+        }
+        
+        .medium-priority-item {
+            background: rgba(255, 193, 7, 0.05);
+            border-left-color: #ffc107;
+        }
+        
+        .task-icon {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .task-content {
+            flex-grow: 1;
+        }
+        
+        .task-text {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .task-timestamp {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .urgency-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .urgency-badge.high {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .urgency-badge.medium {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .mystical-guidance {
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .guidance-content {
+            margin-top: 1rem;
+        }
+        
+        .guidance-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .guidance-item i {
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+            color: #DEB887;
+        }
+        
+        .guidance-item p {
+            margin: 0;
+            font-style: italic;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

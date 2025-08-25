@@ -1,0 +1,519 @@
+{% extends "base.html" %}
+
+{% block title %}Mystical Reading - Spectral Guide{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100 mystical-theme">
+    <div class="row h-100">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="spectral-header text-center py-4">
+                <h1 class="spectral-title">
+                    <i class="fas fa-star-and-crescent"></i>
+                    Mystical Reading
+                </h1>
+                <p class="spectral-subtitle">
+                    <em>"The cosmic tapestry reveals your spiritual essence..."</em>
+                </p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="container mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="spectral-navigation text-center">
+                            <a href="{{ url_for('chat_interface') }}" class="btn spectral-btn-secondary me-2">
+                                <i class="fas fa-comments"></i> Return to Chat
+                            </a>
+                            <a href="{{ url_for('emotional_support') }}" class="btn spectral-btn-secondary me-2">
+                                <i class="fas fa-heart"></i> Emotional Support
+                            </a>
+                            <a href="{{ url_for('insights_dashboard') }}" class="btn spectral-btn-secondary">
+                                <i class="fas fa-crystal-ball"></i> Insights
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mystical Reading -->
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        
+                        <!-- Main Reading Card -->
+                        <div class="mystical-reading-card">
+                            <div class="reading-header">
+                                <h2 class="reading-title">Your Spiritual Essence</h2>
+                                <div class="reading-divider"></div>
+                            </div>
+
+                            <!-- Spiritual Alignment -->
+                            <div class="reading-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-balance-scale"></i>
+                                    Spiritual Alignment
+                                </h3>
+                                <div class="alignment-display">
+                                    <div class="alignment-orb alignment-{{ reading.spiritual_alignment }}">
+                                        {% if reading.spiritual_alignment == 'positive' %}
+                                            <i class="fas fa-sun"></i>
+                                        {% elif reading.spiritual_alignment == 'seeking_balance' %}
+                                            <i class="fas fa-yin-yang"></i>
+                                        {% else %}
+                                            <i class="fas fa-circle"></i>
+                                        {% endif %}
+                                    </div>
+                                    <div class="alignment-text">
+                                        {{ reading.spiritual_alignment.replace('_', ' ').title() }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dominant Emotion -->
+                            <div class="reading-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-heart"></i>
+                                    Dominant Emotional Resonance
+                                </h3>
+                                <div class="emotion-display">
+                                    <div class="emotion-crystal emotion-{{ reading.dominant_emotion }}">
+                                        {% if reading.dominant_emotion == 'distressed' %}
+                                            <i class="fas fa-heart-crack"></i>
+                                        {% elif reading.dominant_emotion == 'troubled' %}
+                                            <i class="fas fa-cloud-rain"></i>
+                                        {% elif reading.dominant_emotion == 'hopeful' %}
+                                            <i class="fas fa-star"></i>
+                                        {% elif reading.dominant_emotion == 'joyful' %}
+                                            <i class="fas fa-sun"></i>
+                                        {% else %}
+                                            <i class="fas fa-circle"></i>
+                                        {% endif %}
+                                    </div>
+                                    <div class="emotion-name">
+                                        {{ reading.dominant_emotion.title() }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Support Archetype -->
+                            <div class="reading-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-user-ninja"></i>
+                                    Spiritual Archetype
+                                </h3>
+                                <div class="archetype-display">
+                                    <div class="archetype-symbol">
+                                        {% if reading.support_archetype == 'emotional_comfort' %}
+                                            <i class="fas fa-heart"></i>
+                                            <span>The Wounded Healer</span>
+                                        {% elif reading.support_archetype == 'decision_guidance' %}
+                                            <i class="fas fa-crossroads"></i>
+                                            <span>The Crossroads Walker</span>
+                                        {% elif reading.support_archetype == 'direction_clarity' %}
+                                            <i class="fas fa-compass"></i>
+                                            <span>The Pathfinder</span>
+                                        {% elif reading.support_archetype == 'gentle_encouragement' %}
+                                            <i class="fas fa-feather"></i>
+                                            <span>The Light Bearer</span>
+                                        {% else %}
+                                            <i class="fas fa-search"></i>
+                                            <span>The Seeker</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mystical Message -->
+                            <div class="reading-section mystical-message-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-scroll"></i>
+                                    The Ethereal Speaks
+                                </h3>
+                                <div class="mystical-message">
+                                    <div class="message-scroll">
+                                        <div class="scroll-content">
+                                            {{ reading.mystical_message }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Session Depth -->
+                            <div class="reading-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-tree"></i>
+                                    Spiritual Connection Depth
+                                </h3>
+                                <div class="depth-display">
+                                    <div class="depth-tree">
+                                        {% set max_rings = 10 if reading.session_depth > 10 else reading.session_depth %}
+                                        {% for i in range(max_rings) %}
+                                            <div class="tree-ring"></div>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="depth-text">
+                                        {{ reading.session_depth }} exchanges with the ethereal realm
+                                        <br>
+                                        {% if reading.session_depth < 5 %}
+                                            <small>The connection strengthens with each interaction...</small>
+                                        {% elif reading.session_depth < 15 %}
+                                            <small>A strong bond forms between realms...</small>
+                                        {% else %}
+                                            <small>Deep spiritual resonance achieved...</small>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Guidance -->
+                            <div class="reading-section action-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-magic"></i>
+                                    Guidance for Your Path
+                                </h3>
+                                <div class="guidance-cards">
+                                    {% if reading.spiritual_alignment == 'positive' %}
+                                        <div class="guidance-card">
+                                            <i class="fas fa-arrow-up"></i>
+                                            <span>Continue radiating your positive energy to uplift others</span>
+                                        </div>
+                                    {% elif reading.spiritual_alignment == 'seeking_balance' %}
+                                        <div class="guidance-card">
+                                            <i class="fas fa-meditation"></i>
+                                            <span>Seek quiet moments for inner reflection and healing</span>
+                                        </div>
+                                    {% else %}
+                                        <div class="guidance-card">
+                                            <i class="fas fa-seedling"></i>
+                                            <span>Focus on small steps toward emotional balance</span>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <div class="guidance-card">
+                                        <i class="fas fa-eye"></i>
+                                        <span>Trust your intuition - it grows stronger with practice</span>
+                                    </div>
+                                    
+                                    <div class="guidance-card">
+                                        <i class="fas fa-hands-helping"></i>
+                                        <span>Remember that seeking guidance is a sign of wisdom</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+.mystical-reading-card {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(42, 42, 42, 0.9) 100%);
+    border: 2px solid var(--spectral-glow);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(147, 112, 219, 0.2),
+        0 0 50px rgba(147, 112, 219, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.mystical-reading-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(147, 112, 219, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(106, 13, 173, 0.1) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.reading-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.reading-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--spectral-glow);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px var(--spectral-glow);
+}
+
+.reading-divider {
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--spectral-glow), transparent);
+    margin: 0 auto;
+}
+
+.reading-section {
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alignment-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.alignment-orb {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    animation: orbitPulse 3s ease-in-out infinite;
+}
+
+.alignment-positive { 
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3), rgba(255, 140, 0, 0.1));
+    color: var(--accent-gold);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+.alignment-seeking_balance { 
+    background: radial-gradient(circle, rgba(147, 112, 219, 0.3), rgba(106, 13, 173, 0.1));
+    color: var(--spectral-glow);
+    box-shadow: 0 0 30px rgba(147, 112, 219, 0.4);
+}
+
+.alignment-balanced { 
+    background: radial-gradient(circle, rgba(192, 192, 192, 0.3), rgba(160, 160, 160, 0.1));
+    color: var(--accent-silver);
+    box-shadow: 0 0 30px rgba(192, 192, 192, 0.4);
+}
+
+.alignment-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.emotion-display {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.emotion-crystal {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border-radius: 10px;
+    transform: rotate(45deg);
+    position: relative;
+}
+
+.emotion-crystal i {
+    transform: rotate(-45deg);
+}
+
+.archetype-display {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.archetype-symbol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.archetype-symbol i {
+    font-size: 3rem;
+    color: var(--accent-gold);
+    filter: drop-shadow(0 0 10px var(--accent-gold));
+}
+
+.archetype-symbol span {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.mystical-message-section {
+    background: rgba(42, 42, 42, 0.3);
+    border: 1px solid var(--tertiary-dark);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.mystical-message {
+    text-align: center;
+}
+
+.message-scroll {
+    background: rgba(26, 26, 26, 0.8);
+    border: 2px solid var(--accent-gold);
+    border-radius: 10px;
+    padding: 2rem;
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.message-scroll::before,
+.message-scroll::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-gold);
+    border-radius: 50%;
+}
+
+.message-scroll::before {
+    top: -10px;
+    left: 20px;
+}
+
+.message-scroll::after {
+    bottom: -10px;
+    right: 20px;
+}
+
+.scroll-content {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.depth-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.depth-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.tree-ring {
+    width: 40px;
+    height: 8px;
+    background: linear-gradient(90deg, var(--accent-purple), var(--spectral-glow));
+    border-radius: 4px;
+    opacity: 0.8;
+}
+
+.tree-ring:nth-child(even) {
+    width: 35px;
+}
+
+.depth-text {
+    text-align: center;
+    color: var(--text-light);
+}
+
+.action-section {
+    background: rgba(147, 112, 219, 0.1);
+    border: 1px solid var(--accent-purple);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.guidance-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.guidance-card {
+    background: rgba(42, 42, 42, 0.8);
+    border: 1px solid var(--tertiary-dark);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.guidance-card:hover {
+    border-color: var(--spectral-glow);
+    box-shadow: 0 5px 15px rgba(147, 112, 219, 0.3);
+}
+
+.guidance-card i {
+    font-size: 1.5rem;
+    color: var(--spectral-glow);
+    min-width: 30px;
+}
+
+.guidance-card span {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+@keyframes orbitPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.spectral-navigation {
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .mystical-reading-card {
+        padding: 2rem 1rem;
+    }
+    
+    .reading-title {
+        font-size: 2rem;
+    }
+    
+    .alignment-display,
+    .depth-display {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .guidance-cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Aid - The Spectral Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/gothic.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/cyberpunk-variants.css') }}" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+<body class="gothic-bg navigation-theme">
+    <nav class="navbar navbar-expand-lg cyberpunk-nav">
+        <div class="container">
+            <a class="navbar-brand spectral-title" href="{{ url_for('index') }}">
+                <i class="fas fa-skull"></i> The Spectral Guide
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link spectral-link" href="{{ url_for('chat_interface') }}">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+                <a class="nav-link spectral-link" href="{{ url_for('productivity_dashboard') }}">
+                    <i class="fas fa-cogs"></i> Productivity
+                </a>
+                <a class="nav-link spectral-link active" href="{{ url_for('navigation_aid') }}">
+                    <i class="fas fa-compass"></i> Navigation
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="spectral-card">
+                    <div class="card-header spectral-header">
+                        <h2 class="mb-0">
+                            <i class="fas fa-route spectral-glow"></i>
+                            Ethereal Navigation Assistance
+                        </h2>
+                        <p class="spectral-subtitle">
+                            "The spectral compass guides you through both physical and digital realms..."
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <!-- Navigation Statistics -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="nav-stat">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-map-marked-alt"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-number">{{ total_navigation_requests }}</div>
+                                        <div class="stat-label">Navigation Requests</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="nav-stat">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-crosshairs"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <div class="stat-number">{{ navigation_sessions|length }}</div>
+                                        <div class="stat-label">Active Sessions</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Sessions -->
+                        {% if navigation_sessions %}
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h4 class="spectral-text">
+                                    <i class="fas fa-history"></i> Recent Navigation Guidance
+                                </h4>
+                                <div class="navigation-history">
+                                    {% for session in navigation_sessions %}
+                                    <div class="navigation-session {{ 'stress-session' if session.stress_detected else 'normal-session' }}">
+                                        <div class="session-header">
+                                            <div class="session-info">
+                                                <i class="fas fa-{{ 'exclamation-triangle' if session.stress_detected else 'compass' }}"></i>
+                                                <span class="session-type">
+                                                    {{ 'Stress-Aware Navigation' if session.stress_detected else 'Standard Navigation' }}
+                                                </span>
+                                                {% if session.location_context %}
+                                                <span class="location-context">in {{ session.location_context }}</span>
+                                                {% endif %}
+                                            </div>
+                                            <div class="session-timestamp">
+                                                {{ session.timestamp[:16] if session.timestamp != 'unknown' else 'In spectral time' }}
+                                            </div>
+                                        </div>
+                                        
+                                        {% if session.guidance %}
+                                        <div class="guidance-section">
+                                            <h6 class="guidance-title">
+                                                <i class="fas fa-magic"></i> Mystical Guidance
+                                            </h6>
+                                            <div class="guidance-items">
+                                                {% for guidance in session.guidance %}
+                                                <div class="guidance-item">
+                                                    <i class="fas fa-quote-left"></i>
+                                                    <span>"{{ guidance }}"</span>
+                                                </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        {% if session.alternative_paths %}
+                                        <div class="paths-section">
+                                            <h6 class="paths-title">
+                                                <i class="fas fa-road"></i> Alternative Paths
+                                            </h6>
+                                            <div class="path-items">
+                                                {% for path in session.alternative_paths %}
+                                                <div class="path-item">
+                                                    <i class="fas fa-arrow-right"></i>
+                                                    <span>"{{ path }}"</span>
+                                                </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Interactive Map Section -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h4 class="spectral-text">
+                                    <i class="fas fa-map-marked-alt"></i> Ethereal Map Portal
+                                </h4>
+                                <div class="map-container">
+                                    <div class="map-controls mb-3">
+                                        <div class="input-group">
+                                            <input type="text" 
+                                                   id="searchLocation" 
+                                                   class="form-control map-input" 
+                                                   placeholder="Search for a location... (e.g., Central Park, New York)"
+                                                   autocomplete="off">
+                                            <button class="btn spectral-btn" onclick="searchAndNavigate()">
+                                                <i class="fas fa-search"></i>
+                                                Navigate
+                                            </button>
+                                        </div>
+                                        <div class="map-legend mt-2">
+                                            <small>
+                                                <i class="fas fa-info-circle"></i>
+                                                Use the mystical map to explore locations and find your way through the physical realm
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div id="spectralMap" style="height: 400px; border-radius: 8px; border: 2px solid rgba(139, 69, 19, 0.3);"></div>
+                                    <div class="map-info mt-3">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="map-feature">
+                                                    <i class="fas fa-location-arrow"></i>
+                                                    <span>Click anywhere to get coordinates and nearby guidance</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="map-feature">
+                                                    <i class="fas fa-route"></i>
+                                                    <span>Right-click to set waypoints for mystical pathfinding</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Types -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h4 class="spectral-text">
+                                    <i class="fas fa-map"></i> Navigation Realms
+                                </h4>
+                                <div class="navigation-types">
+                                    <div class="nav-type-card">
+                                        <i class="fas fa-building"></i>
+                                        <h6>Physical Spaces</h6>
+                                        <p>Navigate through cities, buildings, and crowded areas with spectral wisdom</p>
+                                        <div class="keywords">
+                                            <span class="keyword">directions</span>
+                                            <span class="keyword">find</span>
+                                            <span class="keyword">route</span>
+                                        </div>
+                                    </div>
+                                    <div class="nav-type-card">
+                                        <i class="fas fa-desktop"></i>
+                                        <h6>Digital Realms</h6>
+                                        <p>Find your way through software, websites, and virtual environments</p>
+                                        <div class="keywords">
+                                            <span class="keyword">navigate</span>
+                                            <span class="keyword">locate</span>
+                                            <span class="keyword">path</span>
+                                        </div>
+                                    </div>
+                                    <div class="nav-type-card">
+                                        <i class="fas fa-heart"></i>
+                                        <h6>Stress-Aware Guidance</h6>
+                                        <p>Special pathfinding when feeling overwhelmed or anxious in spaces</p>
+                                        <div class="keywords">
+                                            <span class="keyword">crowded</span>
+                                            <span class="keyword">overwhelming</span>
+                                            <span class="keyword">lost</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Tips -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="navigation-tips">
+                                    <h4 class="spectral-text">
+                                        <i class="fas fa-lightbulb"></i> Spectral Navigation Wisdom
+                                    </h4>
+                                    <div class="tips-grid">
+                                        <div class="tip-card">
+                                            <i class="fas fa-question-circle"></i>
+                                            <h6>Ask for Directions</h6>
+                                            <p>Use phrases like "how do I get to..." or "where can I find..." to activate navigation guidance</p>
+                                        </div>
+                                        <div class="tip-card">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <h6>Mention Stress</h6>
+                                            <p>If feeling overwhelmed in a space, mention "crowded," "busy," or "overwhelming" for stress-aware paths</p>
+                                        </div>
+                                        <div class="tip-card">
+                                            <i class="fas fa-map-pin"></i>
+                                            <h6>Provide Context</h6>
+                                            <p>Describe your current location or environment for more tailored mystical guidance</p>
+                                        </div>
+                                        <div class="tip-card">
+                                            <i class="fas fa-route"></i>
+                                            <h6>Alternative Routes</h6>
+                                            <p>Ask about "quieter paths" or "alternative routes" to discover hidden passages through chaos</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if not navigation_sessions %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-compass spectral-glow fa-3x mb-3"></i>
+                            <h4 class="spectral-text">The Ethereal Compass Awaits</h4>
+                            <p class="spectral-subtitle">Ask for directions or navigation help to begin receiving mystical guidance.</p>
+                            <p class="spectral-subtitle">Try phrases like "How do I get to..." or "Where can I find..." to activate the spectral navigation system.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-stat {
+            display: flex;
+            align-items: center;
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            color: #DEB887;
+            margin-right: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #8B4513;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .navigation-history {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .navigation-session {
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+        
+        .normal-session {
+            background: rgba(40, 167, 69, 0.1);
+            border-left-color: #28a745;
+        }
+        
+        .stress-session {
+            background: rgba(255, 193, 7, 0.1);
+            border-left-color: #ffc107;
+        }
+        
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .session-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .session-info i {
+            margin-right: 0.5rem;
+            color: #8B4513;
+        }
+        
+        .session-type {
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+        
+        .location-context {
+            font-style: italic;
+            color: #666;
+        }
+        
+        .session-timestamp {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .guidance-section, .paths-section {
+            margin-bottom: 1rem;
+        }
+        
+        .guidance-title, .paths-title {
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .guidance-title i, .paths-title i {
+            margin-right: 0.5rem;
+        }
+        
+        .guidance-items, .path-items {
+            margin-left: 1rem;
+        }
+        
+        .guidance-item, .path-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .guidance-item i, .path-item i {
+            margin-right: 0.5rem;
+            margin-top: 0.25rem;
+            color: #DEB887;
+        }
+        
+        .guidance-item span, .path-item span {
+            font-style: italic;
+        }
+        
+        .navigation-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .nav-type-card {
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .nav-type-card i {
+            font-size: 2rem;
+            color: #DEB887;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .nav-type-card h6 {
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-type-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+        
+        .keyword {
+            background: rgba(139, 69, 19, 0.2);
+            color: #8B4513;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .navigation-tips {
+            background: rgba(111, 66, 193, 0.1);
+            border: 1px solid rgba(111, 66, 193, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .tip-card {
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .tip-card i {
+            font-size: 1.5rem;
+            color: #DEB887;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .tip-card h6 {
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tip-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+        }
+        
+        /* Map Styles */
+        .map-container {
+            background: rgba(139, 69, 19, 0.05);
+            border: 1px solid rgba(139, 69, 19, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .map-controls {
+            margin-bottom: 1rem;
+        }
+        
+        .map-input {
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            color: #8B4513;
+        }
+        
+        .map-input:focus {
+            background: rgba(139, 69, 19, 0.15);
+            border-color: #8B4513;
+            box-shadow: 0 0 5px rgba(139, 69, 19, 0.3);
+            color: #8B4513;
+        }
+        
+        .map-input::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .map-legend {
+            text-align: center;
+        }
+        
+        .map-legend small {
+            color: #8B4513;
+            font-style: italic;
+        }
+        
+        .map-info {
+            border-top: 1px solid rgba(139, 69, 19, 0.2);
+            padding-top: 1rem;
+        }
+        
+        .map-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .map-feature i {
+            color: #DEB887;
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+        
+        .map-feature span {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Custom Leaflet Popup Styling */
+        .leaflet-popup-content {
+            background: rgba(139, 69, 19, 0.95);
+            color: #DEB887;
+            border-radius: 6px;
+        }
+        
+        .leaflet-popup-content-wrapper {
+            background: rgba(139, 69, 19, 0.95);
+            border-radius: 8px;
+        }
+        
+        .spectral-popup {
+            text-align: center;
+            padding: 0.5rem;
+        }
+        
+        .spectral-popup h6 {
+            color: #DEB887;
+            margin-bottom: 0.5rem;
+        }
+        
+        .spectral-popup p {
+            margin: 0.25rem 0;
+            font-size: 0.85rem;
+            color: #F5DEB3;
+        }
+    </style>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let spectralMap;
+        let currentMarkers = [];
+        
+        // Initialize the mystical map
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSpectralMap();
+        });
+        
+        function initializeSpectralMap() {
+            // Initialize map centered on New York (you can change this to user's location)
+            spectralMap = L.map('spectralMap').setView([40.7128, -74.0060], 10);
+            
+            // Add OpenStreetMap tiles with dark theme
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors | Mystical Navigation Portal',
+                maxZoom: 18,
+            }).addTo(spectralMap);
+            
+            // Add click event for coordinates
+            spectralMap.on('click', function(e) {
+                const lat = e.latlng.lat.toFixed(6);
+                const lng = e.latlng.lng.toFixed(6);
+                
+                // Create mystical popup
+                const popup = L.popup()
+                    .setLatLng(e.latlng)
+                    .setContent(`
+                        <div class="spectral-popup">
+                            <h6><i class="fas fa-map-pin"></i> Ethereal Coordinates</h6>
+                            <p><strong>Latitude:</strong> ${lat}</p>
+                            <p><strong>Longitude:</strong> ${lng}</p>
+                            <p><em>"The spirits mark this location in the astral plane..."</em></p>
+                        </div>
+                    `)
+                    .openOn(spectralMap);
+            });
+            
+            // Add right-click context menu for waypoints
+            spectralMap.on('contextmenu', function(e) {
+                addWaypoint(e.latlng);
+            });
+            
+            // Try to get user's location for better initialization
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const userLat = position.coords.latitude;
+                    const userLng = position.coords.longitude;
+                    spectralMap.setView([userLat, userLng], 13);
+                    
+                    // Add user location marker
+                    const userMarker = L.marker([userLat, userLng])
+                        .bindPopup(`
+                            <div class="spectral-popup">
+                                <h6><i class="fas fa-user-circle"></i> Your Current Location</h6>
+                                <p><em>"The ethereal compass points to your current position in this realm..."</em></p>
+                            </div>
+                        `)
+                        .addTo(spectralMap);
+                    currentMarkers.push(userMarker);
+                });
+            }
+        }
+        
+        function searchAndNavigate() {
+            const query = document.getElementById('searchLocation').value.trim();
+            if (!query) {
+                alert('Please enter a location to search for in the ethereal realm...');
+                return;
+            }
+            
+            // Use Nominatim (OpenStreetMap) geocoding service
+            const geocodeUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`;
+            
+            fetch(geocodeUrl)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        const result = data[0];
+                        const lat = parseFloat(result.lat);
+                        const lng = parseFloat(result.lon);
+                        const displayName = result.display_name;
+                        
+                        // Center map on found location
+                        spectralMap.setView([lat, lng], 15);
+                        
+                        // Add marker for found location
+                        const locationMarker = L.marker([lat, lng])
+                            .bindPopup(`
+                                <div class="spectral-popup">
+                                    <h6><i class="fas fa-map-marker-alt"></i> Mystical Destination</h6>
+                                    <p><strong>${displayName}</strong></p>
+                                    <p><em>"The astral threads lead you to this sacred location..."</em></p>
+                                </div>
+                            `)
+                            .addTo(spectralMap)
+                            .openPopup();
+                        
+                        currentMarkers.push(locationMarker);
+                        
+                        // Clear search input
+                        document.getElementById('searchLocation').value = '';
+                    } else {
+                        alert('The ethereal realm cannot locate this destination. Try a more specific location...');
+                    }
+                })
+                .catch(error => {
+                    console.error('Geocoding error:', error);
+                    alert('The mystical navigation spirits are currently unavailable. Please try again...');
+                });
+        }
+        
+        function addWaypoint(latlng) {
+            const waypoint = L.marker(latlng, {
+                icon: L.divIcon({
+                    html: '<i class="fas fa-route" style="color: #DEB887;"></i>',
+                    iconSize: [20, 20],
+                    className: 'mystical-waypoint'
+                })
+            })
+            .bindPopup(`
+                <div class="spectral-popup">
+                    <h6><i class="fas fa-route"></i> Mystical Waypoint</h6>
+                    <p><em>"A spectral beacon marks your path through the ethereal realm..."</em></p>
+                    <button onclick="removeWaypoint(${currentMarkers.length})" style="background: #8B4513; color: #DEB887; border: none; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">
+                        Remove Waypoint
+                    </button>
+                </div>
+            `)
+            .addTo(spectralMap);
+            
+            currentMarkers.push(waypoint);
+        }
+        
+        function removeWaypoint(index) {
+            if (currentMarkers[index]) {
+                spectralMap.removeLayer(currentMarkers[index]);
+                currentMarkers.splice(index, 1);
+            }
+        }
+        
+        // Allow Enter key to trigger search
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchLocation');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        searchAndNavigate();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

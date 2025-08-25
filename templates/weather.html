@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystical Weather - The Spectral Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/gothic.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/cyberpunk-variants.css') }}" rel="stylesheet">
+</head>
+<body class="gothic-bg mystical-theme">
+    <nav class="navbar navbar-expand-lg cyberpunk-nav">
+        <div class="container">
+            <a class="navbar-brand spectral-title" href="{{ url_for('index') }}">
+                <i class="fas fa-skull"></i> The Spectral Guide
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link spectral-link" href="{{ url_for('chat_interface') }}">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+                <a class="nav-link spectral-link" href="{{ url_for('wellness_dashboard') }}">
+                    <i class="fas fa-leaf"></i> Wellness
+                </a>
+                <a class="nav-link spectral-link active" href="{{ url_for('mystical_weather') }}">
+                    <i class="fas fa-cloud"></i> Weather
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="spectral-card">
+                    <div class="card-header spectral-header text-center">
+                        <h2 class="mb-0">
+                            <i class="fas fa-cloud-moon spectral-glow"></i>
+                            Ethereal Weather Divination
+                        </h2>
+                        <p class="spectral-subtitle">
+                            "The celestial spirits reveal the mysteries of sky and storm..."
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <!-- Weather Reading -->
+                        <div class="weather-reading-container">
+                            <div class="weather-icon-container">
+                                <i class="fas fa-magic weather-icon spectral-glow"></i>
+                            </div>
+                            
+                            <div class="weather-reading">
+                                <blockquote class="mystical-quote">
+                                    "{{ weather_data.reading }}"
+                                </blockquote>
+                                
+                                <!-- Live Weather Data -->
+                                {% if weather_data.temperature %}
+                                <div class="weather-data mt-3">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="weather-stat">
+                                                <i class="fas fa-thermometer-half"></i>
+                                                <span class="stat-value">{{ weather_data.temperature }}°C</span>
+                                                <span class="stat-label">Temperature</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="weather-stat">
+                                                <i class="fas fa-wind"></i>
+                                                <span class="stat-value">{{ weather_data.wind_speed }} km/h</span>
+                                                <span class="stat-label">Wind Speed</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="weather-stat">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                <span class="stat-value">{{ weather_data.location }}</span>
+                                                <span class="stat-label">Location</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="reading-timestamp">
+                                <i class="fas fa-clock"></i>
+                                {% if weather_data.timestamp %}
+                                    Live reading from {{ weather_data.timestamp }}
+                                {% else %}
+                                    Divined at {{ timestamp }}
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Weather Elements -->
+                        <div class="weather-elements mt-4">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="weather-element">
+                                        <i class="fas fa-wind"></i>
+                                        <h5>Wind Spirits</h5>
+                                        <p class="element-description">The ethereal currents carry messages from distant realms</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="weather-element">
+                                        <i class="fas fa-cloud-rain"></i>
+                                        <h5>Rain Essence</h5>
+                                        <p class="element-description">Cleansing waters from the celestial plane</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="weather-element">
+                                        <i class="fas fa-sun"></i>
+                                        <h5>Solar Energy</h5>
+                                        <p class="element-description">Ancient fire illuminating the mortal world</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="weather-element">
+                                        <i class="fas fa-snowflake"></i>
+                                        <h5>Frost Whispers</h5>
+                                        <p class="element-description">Winter's ghosts dance in crystalline form</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mystical Weather Guidance -->
+                        <div class="weather-guidance mt-4">
+                            <h4 class="spectral-text">
+                                <i class="fas fa-crystal-ball"></i> Atmospheric Wisdom
+                            </h4>
+                            <div class="guidance-grid">
+                                <div class="guidance-card">
+                                    <i class="fas fa-umbrella"></i>
+                                    <h6>Preparation Rituals</h6>
+                                    <p>Let the spirits guide your earthly preparations for atmospheric changes</p>
+                                </div>
+                                <div class="guidance-card">
+                                    <i class="fas fa-thermometer-half"></i>
+                                    <h6>Energy Alignment</h6>
+                                    <p>Align your inner temperature with the cosmic thermal flows</p>
+                                </div>
+                                <div class="guidance-card">
+                                    <i class="fas fa-compass"></i>
+                                    <h6>Travel Omens</h6>
+                                    <p>The atmospheric conditions reveal favorable paths for your journey</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Input and Refresh -->
+                        <div class="text-center mt-4">
+                            <div class="location-input-container mb-3">
+                                <div class="input-group justify-content-center">
+                                    <input type="text" 
+                                           id="locationInput" 
+                                           class="form-control location-input" 
+                                           placeholder="Enter city name (e.g., London, Tokyo)"
+                                           style="max-width: 300px;">
+                                    <button class="btn btn-spectral" onclick="updateLocation()">
+                                        <i class="fas fa-search"></i>
+                                        Seek Spirits
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="btn btn-spectral" onclick="refreshWeather()">
+                                <i class="fas fa-sync-alt"></i>
+                                Consult the Spirits Again
+                            </button>
+                        </div>
+
+                        <!-- Weather Note -->
+                        <div class="weather-note mt-4">
+                            <div class="note-container">
+                                <i class="fas fa-info-circle"></i>
+                                <div class="note-content">
+                                    <h6>Mystical Weather Insight</h6>
+                                    <p>These readings blend ethereal wisdom with atmospheric intuition. For precise earthly forecasts, consult mortal weather services alongside these spectral revelations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .weather-reading-container {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .weather-data {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(139, 69, 19, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(139, 69, 19, 0.2);
+        }
+        
+        .weather-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+        }
+        
+        .weather-stat i {
+            font-size: 1.5rem;
+            color: #DEB887;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #8B4513;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+        
+        .location-input {
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            color: #8B4513;
+        }
+        
+        .location-input:focus {
+            background: rgba(139, 69, 19, 0.15);
+            border-color: #8B4513;
+            box-shadow: 0 0 5px rgba(139, 69, 19, 0.3);
+            color: #8B4513;
+        }
+        
+        .location-input::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .weather-icon-container {
+            margin-bottom: 2rem;
+        }
+        
+        .weather-icon {
+            font-size: 4rem;
+            color: #DEB887;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .mystical-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #DEB887;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-left: 4px solid #8B4513;
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .reading-timestamp {
+            color: #8B4513;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .weather-elements {
+            border-top: 1px solid rgba(139, 69, 19, 0.3);
+            padding-top: 2rem;
+        }
+        
+        .weather-element {
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .weather-element i {
+            font-size: 2rem;
+            color: #DEB887;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .weather-element h5 {
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+        
+        .element-description {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .weather-guidance {
+            border-top: 1px solid rgba(139, 69, 19, 0.3);
+            padding-top: 2rem;
+        }
+        
+        .guidance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .guidance-card {
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .guidance-card i {
+            font-size: 1.5rem;
+            color: #DEB887;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .guidance-card h6 {
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+        
+        .guidance-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+        }
+        
+        .btn-spectral {
+            background: linear-gradient(45deg, #8B4513, #CD853F);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-spectral:hover {
+            background: linear-gradient(45deg, #CD853F, #DEB887);
+            color: #2B1810;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .weather-note {
+            border-top: 1px solid rgba(139, 69, 19, 0.3);
+            padding-top: 1.5rem;
+        }
+        
+        .note-container {
+            display: flex;
+            align-items: flex-start;
+            background: rgba(111, 66, 193, 0.1);
+            border: 1px solid rgba(111, 66, 193, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .note-container i {
+            color: #6f42c1;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        .note-content h6 {
+            color: #6f42c1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .note-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+
+    <script>
+        function refreshWeather() {
+            // Add loading state
+            const button = event.target.closest('.btn-spectral');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Consulting Spirits...';
+            button.disabled = true;
+            
+            // Simulate spiritual consultation delay
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        }
+        
+        function updateLocation() {
+            const locationInput = document.getElementById('locationInput');
+            const location = locationInput.value.trim();
+            
+            if (location) {
+                // Add loading state
+                const button = event.target.closest('.btn-spectral');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Seeking...';
+                button.disabled = true;
+                
+                // Navigate to weather page with location parameter
+                setTimeout(() => {
+                    window.location.href = `{{ url_for('mystical_weather') }}?location=${encodeURIComponent(location)}`;
+                }, 1000);
+            } else {
+                alert('Please enter a location to consult the spirits about...');
+            }
+        }
+        
+        // Allow Enter key to trigger location update
+        document.addEventListener('DOMContentLoaded', function() {
+            const locationInput = document.getElementById('locationInput');
+            if (locationInput) {
+                locationInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        updateLocation();
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

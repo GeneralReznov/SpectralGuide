@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}Emotional Support Dashboard - Spectral Guide{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100 support-theme">
+    <div class="row h-100">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="spectral-header text-center py-4">
+                <h1 class="spectral-title">
+                    <i class="fas fa-heart"></i>
+                    Emotional Support Realm
+                </h1>
+                <p class="spectral-subtitle">
+                    <em>"The heart's whispers echo through the ethereal plane..."</em>
+                </p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="container mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="spectral-navigation text-center">
+                            <a href="{{ url_for('chat_interface') }}" class="btn spectral-btn-secondary me-2">
+                                <i class="fas fa-comments"></i> Return to Chat
+                            </a>
+                            <a href="{{ url_for('insights_dashboard') }}" class="btn spectral-btn-secondary me-2">
+                                <i class="fas fa-crystal-ball"></i> Insights
+                            </a>
+                            <a href="{{ url_for('mystical_reading') }}" class="btn spectral-btn-secondary">
+                                <i class="fas fa-star"></i> Mystical Reading
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emotional Journey -->
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        
+                        <!-- Emotional Timeline -->
+                        <div class="spectral-chat-container mb-4">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-chart-line spectral-icon"></i>
+                                Your Emotional Journey
+                            </h3>
+                            
+                            {% if emotions %}
+                                <div class="emotion-timeline">
+                                    {% for emotion in emotions %}
+                                        <div class="emotion-point">
+                                            <div class="emotion-indicator emotion-{{ emotion.emotion }}">
+                                                {% if emotion.emotion == 'distressed' %}
+                                                    <i class="fas fa-heart-crack"></i>
+                                                {% elif emotion.emotion == 'troubled' %}
+                                                    <i class="fas fa-cloud-rain"></i>
+                                                {% elif emotion.emotion == 'hopeful' %}
+                                                    <i class="fas fa-star"></i>
+                                                {% elif emotion.emotion == 'joyful' %}
+                                                    <i class="fas fa-sun"></i>
+                                                {% else %}
+                                                    <i class="fas fa-circle"></i>
+                                                {% endif %}
+                                                <span class="emotion-label">{{ emotion.emotion.title() }}</span>
+                                            </div>
+                                            <div class="emotion-details">
+                                                <small>Intensity: {{ "%.2f" | format(emotion.polarity) }}</small>
+                                                <br>
+                                                <small>{{ emotion.timestamp }}</small>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-ghost"></i>
+                                    <p>No emotional data yet. Begin conversing with Skullface to see your journey unfold...</p>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Support Events -->
+                        <div class="spectral-chat-container mb-4">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-hands-helping spectral-icon"></i>
+                                Support Provided
+                            </h3>
+                            
+                            {% if support_events %}
+                                {% for event in support_events %}
+                                    <div class="support-event mb-3">
+                                        <div class="support-header">
+                                            <span class="support-type-badge support-{{ event.support_type }}">
+                                                {{ event.support_type.replace('_', ' ').title() }}
+                                            </span>
+                                            <small class="text-muted">{{ event.timestamp }}</small>
+                                        </div>
+                                        <div class="support-message">
+                                            {{ event.message }}
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-dove"></i>
+                                    <p>No support events yet. Skullface stands ready to offer comfort when needed...</p>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="spectral-chat-container text-center">
+                            <h3 class="mb-4">
+                                <i class="fas fa-chart-pie spectral-icon"></i>
+                                Session Statistics
+                            </h3>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <div class="stat-number">{{ total_interactions }}</div>
+                                        <div class="stat-label">Total Interactions</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <div class="stat-number">{{ support_events|length }}</div>
+                                        <div class="stat-label">Support Events</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="stat-card">
+                                        <div class="stat-number">{{ emotions|length }}</div>
+                                        <div class="stat-label">Emotional Readings</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+.emotion-timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.emotion-point {
+    text-align: center;
+    max-width: 120px;
+}
+
+.emotion-label {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.emotion-details {
+    margin-top: 0.5rem;
+    opacity: 0.7;
+}
+
+.support-event {
+    background: rgba(42, 42, 42, 0.5);
+    border: 1px solid var(--tertiary-dark);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.support-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.support-type-badge {
+    background: var(--accent-purple);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.support-emotional_comfort { background: var(--accent-crimson); }
+.support-decision_guidance { background: var(--accent-gold); color: black; }
+.support-direction_clarity { background: var(--spectral-glow); }
+.support-gentle_encouragement { background: var(--accent-silver); color: black; }
+
+.stat-card {
+    background: rgba(147, 112, 219, 0.1);
+    border: 1px solid var(--accent-purple);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--spectral-glow);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.spectral-navigation {
+    margin-bottom: 2rem;
+}
+</style>
+{% endblock %}

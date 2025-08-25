@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+
+{% block title %}Predictive Insights - Spectral Guide{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100 insights-theme">
+    <div class="row h-100">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="spectral-header text-center py-4">
+                <h1 class="spectral-title">
+                    <i class="fas fa-crystal-ball"></i>
+                    Ethereal Insights
+                </h1>
+                <p class="spectral-subtitle">
+                    <em>"The future whispers its secrets to those who listen..."</em>
+                </p>
+            </div>
+
+            <!-- Navigation -->
+            <div class="container mb-4">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="spectral-navigation text-center">
+                            <a href="{{ url_for('chat_interface') }}" class="btn spectral-btn-secondary me-2">
+                                <i class="fas fa-comments"></i> Return to Chat
+                            </a>
+                            <a href="{{ url_for('emotional_support') }}" class="btn spectral-btn-secondary me-2">
+                                <i class="fas fa-heart"></i> Emotional Support
+                            </a>
+                            <a href="{{ url_for('mystical_reading') }}" class="btn spectral-btn-secondary">
+                                <i class="fas fa-star"></i> Mystical Reading
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insights Dashboard -->
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        
+                        <!-- Recent Insights -->
+                        <div class="spectral-chat-container mb-4">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-eye spectral-icon"></i>
+                                Recent Spectral Insights
+                            </h3>
+                            
+                            {% if insights %}
+                                <div class="insights-grid">
+                                    {% for insight in insights %}
+                                        <div class="insight-card">
+                                            <div class="insight-icon">
+                                                <i class="fas fa-sparkles"></i>
+                                            </div>
+                                            <div class="insight-text">
+                                                {{ insight }}
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-mist"></i>
+                                    <p>The mists have not yet parted... Continue your conversation to unlock spectral insights.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Behavioral Patterns -->
+                        <div class="spectral-chat-container mb-4">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-chart-bar spectral-icon"></i>
+                                Behavioral Patterns
+                            </h3>
+                            
+                            {% if behavioral_patterns %}
+                                <div class="patterns-chart">
+                                    {% for pattern, count in behavioral_patterns.items() %}
+                                        <div class="pattern-bar">
+                                            <div class="pattern-label">
+                                                {{ pattern.replace('_', ' ').title() }}
+                                            </div>
+                                            <div class="pattern-progress">
+                                                <div class="pattern-fill" style="width: {{ (count / behavioral_patterns.values()|list|max * 100)|round }}%"></div>
+                                            </div>
+                                            <div class="pattern-count">{{ count }}</div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-ghost"></i>
+                                    <p>No patterns detected yet. Your spiritual signature emerges through continued interaction...</p>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Session Analytics -->
+                        <div class="spectral-chat-container mb-4">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-analytics spectral-icon"></i>
+                                Session Analytics
+                            </h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="analytics-card">
+                                        <div class="analytics-header">
+                                            <i class="fas fa-clock"></i>
+                                            Session Duration
+                                        </div>
+                                        <div class="analytics-value">
+                                            {% set session_time = (session_data.start_time.now() - session_data.start_time).total_seconds() / 60 %}
+                                            {{ "%.0f" | format(session_time) }} minutes
+                                        </div>
+                                        <div class="analytics-description">
+                                            Time spent in the ethereal realm
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="analytics-card">
+                                        <div class="analytics-header">
+                                            <i class="fas fa-exchange-alt"></i>
+                                            Interactions
+                                        </div>
+                                        <div class="analytics-value">
+                                            {{ session_data.interaction_count }}
+                                        </div>
+                                        <div class="analytics-description">
+                                            Exchanges with the Spectral Guide
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mystical Predictions -->
+                        <div class="spectral-chat-container text-center">
+                            <h3 class="mb-4">
+                                <i class="fas fa-crystal-ball spectral-icon"></i>
+                                Mystical Prediction
+                            </h3>
+                            
+                            <div class="prediction-orb">
+                                <div class="orb-glow"></div>
+                                <div class="prediction-text">
+                                    {% if behavioral_patterns %}
+                                        {% set dominant_pattern = behavioral_patterns.keys()|list|first %}
+                                        {% if dominant_pattern == 'seeking_information' %}
+                                            "Knowledge seeks you as you seek knowledge. Wisdom approaches through unexpected channels..."
+                                        {% elif dominant_pattern == 'needing_support' %}
+                                            "Strength grows in the heart that dares to be vulnerable. Your courage guides others..."
+                                        {% elif dominant_pattern == 'seeking_navigation' %}
+                                            "The path reveals itself to wanderers who trust their inner compass. Your destination awaits..."
+                                        {% elif dominant_pattern == 'making_decision' %}
+                                            "Choice is the divine gift of free will. Your next decision opens doorways to new realms..."
+                                        {% else %}
+                                            "The ethereal threads weave a tapestry of possibility around your essence..."
+                                        {% endif %}
+                                    {% else %}
+                                        "The cosmic dance begins with a single step. Your journey unfolds with each word spoken..."
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.insight-card {
+    background: linear-gradient(135deg, rgba(147, 112, 219, 0.1) 0%, rgba(106, 13, 173, 0.1) 100%);
+    border: 1px solid var(--accent-purple);
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.insight-card:hover {
+    box-shadow: 0 8px 25px rgba(147, 112, 219, 0.3);
+    transform: translateY(-2px);
+}
+
+.insight-icon {
+    font-size: 1.5rem;
+    color: var(--spectral-glow);
+    margin-top: 0.25rem;
+}
+
+.insight-text {
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.patterns-chart {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.pattern-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.pattern-label {
+    min-width: 150px;
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+.pattern-progress {
+    flex: 1;
+    height: 20px;
+    background: rgba(42, 42, 42, 0.8);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.pattern-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-purple), var(--spectral-glow));
+    transition: width 0.8s ease;
+    position: relative;
+}
+
+.pattern-count {
+    min-width: 30px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--spectral-glow);
+}
+
+.analytics-card {
+    background: rgba(42, 42, 42, 0.6);
+    border: 1px solid var(--tertiary-dark);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.analytics-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.analytics-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--spectral-glow);
+    margin-bottom: 0.5rem;
+}
+
+.analytics-description {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.prediction-orb {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 2rem auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(147, 112, 219, 0.3) 0%, rgba(106, 13, 173, 0.1) 70%, transparent 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.orb-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(147, 112, 219, 0.2) 0%, transparent 70%);
+    animation: orbPulse 3s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.prediction-text {
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.spectral-navigation {
+    margin-bottom: 2rem;
+}
+</style>
+{% endblock %}
